@@ -1,0 +1,7 @@
+{
+  "name": "Banana Pro Editor",
+  "description": "Ứng dụng chỉnh sửa ảnh chuyên nghiệp sử dụng công nghệ Nano Banana Pro (Gemini 3 Pro Image). Hỗ trợ chỉnh sửa thông minh qua prompt và thay đổi định dạng ảnh.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banana Pro Editor - AI Image Magic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              banana: {
+                50: '#fffbeb',
+                100: '#fef3c7',
+                200: '#fde68a',
+                300: '#fcd34d',
+                400: '#fbbf24',
+                500: '#f59e0b',
+                600: '#d97706',
+                700: '#b45309',
+                800: '#92400e',
+                900: '#78350f',
+              }
+            },
+            animation: {
+              'spin-slow': 'spin 3s linear infinite',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        /* Light Theme (Default) - Grayish Blue */
+        --neu-bg: #E0E5EC;
+        --neu-text: #4A5568;
+        --neu-shadow-light: #ffffff;
+        --neu-shadow-dark: #a3b1c6;
+        --neu-accent: #f59e0b;
+      }
+
+      html.dark {
+        /* Dark Theme - Gray 800ish */
+        --neu-bg: #2d3748;
+        --neu-text: #e2e8f0;
+        --neu-shadow-light: #3c4a61;
+        --neu-shadow-dark: #1f2632;
+        --neu-accent: #fbbf24;
+      }
+
+      body {
+        background-color: var(--neu-bg);
+        color: var(--neu-text);
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      /* Neumorphism Utilities - Sharper / Cleaner Shadows */
+      .neu-out {
+        background: var(--neu-bg);
+        box-shadow: 5px 5px 10px var(--neu-shadow-dark), 
+                   -5px -5px 10px var(--neu-shadow-light);
+        border: 1px solid transparent;
+      }
+
+      .neu-out-sm {
+        background: var(--neu-bg);
+        box-shadow: 3px 3px 6px var(--neu-shadow-dark), 
+                   -3px -3px 6px var(--neu-shadow-light);
+      }
+
+      .neu-in {
+        background: var(--neu-bg);
+        box-shadow: inset 4px 4px 8px var(--neu-shadow-dark), 
+                   inset -4px -4px 8px var(--neu-shadow-light);
+      }
+      
+      .neu-in-sm {
+        background: var(--neu-bg);
+        box-shadow: inset 2px 2px 4px var(--neu-shadow-dark), 
+                   inset -2px -2px 4px var(--neu-shadow-light);
+      }
+
+      .neu-btn {
+        background: var(--neu-bg);
+        box-shadow: 4px 4px 8px var(--neu-shadow-dark), 
+                   -4px -4px 8px var(--neu-shadow-light);
+        transition: all 0.2s ease;
+        color: var(--neu-text);
+      }
+
+      .neu-btn:active, .neu-btn.active {
+        box-shadow: inset 2px 2px 4px var(--neu-shadow-dark), 
+                   inset -2px -2px 4px var(--neu-shadow-light);
+        transform: translateY(1px);
+      }
+      
+      .neu-btn-primary {
+         color: var(--neu-accent);
+         font-weight: bold;
+      }
+
+      .neu-icon-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--neu-bg);
+        box-shadow: 3px 3px 6px var(--neu-shadow-dark), 
+                   -3px -3px 6px var(--neu-shadow-light);
+        transition: all 0.2s ease;
+      }
+      .neu-icon-btn:hover {
+        transform: scale(1.05);
+      }
+      .neu-icon-btn:active {
+        box-shadow: inset 2px 2px 4px var(--neu-shadow-dark), 
+                   inset -2px -2px 4px var(--neu-shadow-light);
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--neu-bg); 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--neu-shadow-dark); 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--neu-text); 
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="min-h-screen font-sans antialiased overflow-hidden">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
